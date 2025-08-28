@@ -25,10 +25,10 @@ pub enum Commands {
     Enable,
     Disable,
     Show,
-    #[command(name = "update-chrome-extension")]
-    UpdateChromeExtension {
+    #[command(name = "extension-config")]
+    ExtensionConfig {
         /// Header field value to set in Chrome extension
         #[arg(long, required = true)]
-        host_id: String,
+        header_value: String,
     },
 }
