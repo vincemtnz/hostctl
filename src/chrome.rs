@@ -46,8 +46,6 @@ impl ChromeExtensionGenerator {
             .context("Failed to serialize Chrome extension config to JSON")?;
 
         println!("{}", json);
-        println!();
-        println!("Copy the above JSON and import it into Simple Modify Headers extension.");
 
         Ok(())
     }
