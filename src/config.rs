@@ -20,7 +20,12 @@ pub struct Config {
     #[serde(rename = "proxy-address")]
     pub proxy_address: String,
     /// Path to hosts file (defaults to /etc/hosts)
+    #[serde(default = "default_output")]
     pub output: String,
+}
+
+fn default_output() -> String {
+    "/etc/hosts".to_string()
 }
 
 fn get_config_path() -> Result<PathBuf> {

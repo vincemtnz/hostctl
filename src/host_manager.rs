@@ -55,6 +55,7 @@ impl HostManager {
         let ips = lookup_host(&self.config.proxy_address)
             .with_context(|| format!("Failed to resolve {}", self.config.proxy_address))?;
 
+        let ips: Vec<IpAddr> = ips.collect();
         ips.iter()
             .find(|ip| ip.is_ipv4())
             .copied()
